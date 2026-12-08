@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<title>潮音</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b1418;color:#e8f6f8;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+  .logo{width:88px;height:88px;border-radius:22px;display:flex;align-items:center;justify-content:center;
+    font-size:34px;font-weight:700;color:#06231f;
+    background:linear-gradient(135deg,#7ef7d1,#bffcf2)}
+  .t{font-size:15px;color:#8fb3b8}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="logo">潮</div>
+    <div class="t">正在进入潮音…</div>
+  </div>
+  <script>
+    // 本地占位页：capacitor.config.json 里 server.url 指向 https://cy.qzxf.cc/，
+    // 真机运行时 WebView 会直接加载线上页面，这个页面只在没有网络/首次兜底时出现。
+    setTimeout(function () { location.replace('https://cy.qzxf.cc/'); }, 1000);
+  </script>
+</body>
+</html>

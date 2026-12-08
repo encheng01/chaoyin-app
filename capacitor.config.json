@@ -1,0 +1,28 @@
+{
+  "appId": "cc.qzxf.chaoyin",
+  "appName": "潮音",
+  "webDir": "www",
+  "server": {
+    "url": "https://cy.qzxf.cc/",
+    "cleartext": false,
+    "allowNavigation": [
+      "cy.qzxf.cc",
+      "*.qzxf.cc"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "ios": {
+    "contentInset": "always",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 800,
+      "backgroundColor": "#0b1418"
+    }
+  }
+}
