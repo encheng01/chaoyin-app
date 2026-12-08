@@ -29,22 +29,35 @@ npm install
 npx cap sync
 ```
 
-## 二、Android 打包（Windows 上就能做）
+## 二、Android 打包（Windows 上就能做，本机已可用）
 
-需要 **JDK 17**（当前机器只有 JDK 8，会报 `Unsupported class file major version`）：
+本机已经装好工具链（都在 D 盘，没装进 C 盘系统盘）：
 
-1. 装 JDK 17（推荐 Temurin 17），或 Android Studio 自带的 JBR。
-2. 命令：
+- JDK 21：`D:\DevTools\jdk21\jdk-21.0.13.1+2`（Gradle 用）
+- JDK 17：`D:\DevTools\jdk17\jdk-17.0.21.1+2`（备用）
+- Android SDK：`D:\DevTools\android-sdk`（platform-tools / android-35 / build-tools 35.0.0）
+- Gradle 8.11.1：`D:\DevTools\gradle\gradle-8.11.1`
+
+一键打包：
 
 ```powershell
 cd "$env:USERPROFILE\Desktop\潮音APP"
-$env:JAVA_HOME="C:\Program Files\Eclipse Adoptium\jdk-17..."
-npx cap sync android
-cd android
-.\gradlew assembleDebug
+.\build-apk.ps1
 ```
 
-产物：`android\app\build\outputs\apk\debug\app-debug.apk`，直接装手机就能用。
+产物直接落到项目根目录：`潮音-android-debug.apk`（当前 7.3MB），拷到手机安装即可。
+
+手动命令（脚本里也是这套）：
+
+```powershell
+$env:JAVA_HOME="D:\DevTools\jdk21\jdk-21.0.13.1+2"
+$env:ANDROID_HOME="D:\DevTools\android-sdk"
+cd android
+& "D:\DevTools\gradle\gradle-8.11.1\bin\gradle.bat" assembleDebug --no-daemon
+```
+
+注意：项目路径含中文时 Gradle 会报 `non-ASCII characters`，已在 `android/gradle.properties`
+里加了 `android.overridePathCheck=true` 绕过，别删。
 
 上架/正式包用 `assembleRelease`，需要在 `android/app/build.gradle` 里配置签名：
 

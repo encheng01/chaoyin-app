@@ -2,6 +2,7 @@
 $env:JAVA_HOME = "D:\DevTools\jdk21\jdk-21.0.13.1+2"
 $env:ANDROID_HOME = "D:\DevTools\android-sdk"
 $env:PATH = "$env:JAVA_HOME\bin;$env:ANDROID_HOME\platform-tools;$env:PATH"
+$env:GRADLE_OPTS = "-Dorg.gradle.java.installations.paths=$($env:JAVA_HOME),D:\DevTools\jdk17\jdk-17.0.21.1+2"
 
 Set-Location $PSScriptRoot
 npx cap sync android
