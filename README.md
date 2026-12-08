@@ -104,3 +104,11 @@ iOS 必须有 macOS + Xcode（Apple 的硬性规定）。三条路：
   `capacitor.config.json` 里把 `server.url` 换成局域网地址调试。
 - **改了网页但 App 没变**：App 加载的是线上页面，确认线上已更新（看页面底部 build 号）。
 - **Android 编译报 JDK 版本**：装 JDK 17 并设 `JAVA_HOME`。
+
+## iOS 未签名包（云端编译产物）
+
+- 文件：`潮音-ios-unsigned.ipa`（约 4.0 MB，Bundle ID `cc.qzxf.chaoyin`，未签名）
+- 来源：GitHub Actions 公共仓库 https://github.com/encheng01/chaoyin-app （macos-15-intel runner，Xcode 16 + Capacitor 7，CODE_SIGNING_ALLOWED=NO）
+- 安装：需自签后才能装到 iPhone —— Windows 上用 Sideloadly，或用 Apple ID 通过 AltStore 签名（免费 Apple ID 有效期 7 天，开发者账号 1 年）。
+- 若要上架 App Store：需 Apple Developer 99 美元/年，用 Xcode 归档 + 上传 App Store Connect。
+
