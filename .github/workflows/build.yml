@@ -37,7 +37,7 @@ jobs:
 
   ios:
     name: iOS 未签名包
-    runs-on: macos-13
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
