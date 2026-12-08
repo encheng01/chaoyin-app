@@ -37,7 +37,7 @@ jobs:
 
   ios:
     name: iOS 未签名包
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
 
@@ -79,3 +79,4 @@ jobs:
         with:
           name: chaoyin-ios-unsigned
           path: ios/App/chaoyin-unsigned.ipa
+
