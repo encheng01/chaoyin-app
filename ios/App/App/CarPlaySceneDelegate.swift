@@ -119,7 +119,9 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         } else {
             sections.append(section)
         }
-        if !sections.contains(where: { $0.header == "最近播放" }) {
+        if sections.count >= 3 {
+            sections[2] = recentSection()
+        } else {
             sections.append(recentSection())
         }
         root.updateSections(sections)
@@ -128,15 +130,15 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     private func makeFavoritesSection() -> CPListSection {
         if !favoritesLoaded {
             let loading = CPListItem(text: "正在读取收藏…", detailText: nil, image: nil)
-            return CPListSection(items: [loading], header: "我的收藏")
+            return CPListSection(items: [loading], header: "我的收藏", sectionIndexTitle: nil)
         }
         if let message = favoritesError {
             let item = CPListItem(text: message, detailText: nil, image: nil)
-            return CPListSection(items: [item], header: "我的收藏")
+            return CPListSection(items: [item], header: "我的收藏", sectionIndexTitle: nil)
         }
         if favorites.isEmpty {
             let empty = CPListItem(text: "还没有收藏", detailText: "在手机上点红心加进来就会出现在这里", image: nil)
-            return CPListSection(items: [empty], header: "我的收藏")
+            return CPListSection(items: [empty], header: "我的收藏", sectionIndexTitle: nil)
         }
         let list = favorites
         let items = list.map { track -> CPListItem in
@@ -148,7 +150,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
             loadCover(track.cover, for: item)
             return item
         }
-        return CPListSection(items: items, header: "我的收藏（\(list.count) 首）")
+        return CPListSection(items: items, header: "我的收藏（\(list.count) 首）", sectionIndexTitle: nil)
     }
 
     // MARK: - 最近播放
@@ -157,7 +159,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         let recent = ChaoyinPlayer.shared.recentTracks()
         guard !recent.isEmpty else {
             let empty = CPListItem(text: "还没有播放记录", detailText: "车机上播放过的歌会自动出现在这里", image: nil)
-            return CPListSection(items: [empty], header: "最近播放")
+            return CPListSection(items: [empty], header: "最近播放", sectionIndexTitle: nil)
         }
         let list = recent
         let items = list.map { track -> CPListItem in
@@ -169,7 +171,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
             loadCover(track.cover, for: item)
             return item
         }
-        return CPListSection(items: items, header: "最近播放")
+        return CPListSection(items: items, header: "最近播放", sectionIndexTitle: nil)
     }
 
     // MARK: - 正在播放
