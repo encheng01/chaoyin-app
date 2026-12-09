@@ -59,17 +59,31 @@
 	<array>
 		<string>audio</string>
 	</array>
-	<key>UISceneConfigurations</key>
+	<key>UIApplicationSceneManifest</key>
 	<dict>
-		<key>CPTemplateApplicationSceneSessionRoleApplication</key>
-		<array>
-			<dict>
-				<key>UISceneConfigurationName</key>
-				<string>CarPlay Scene</string>
-				<key>UISceneDelegateClassName</key>
-				<string>$(PRODUCT_MODULE_NAME).CarPlaySceneDelegate</string>
-			</dict>
-		</array>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<true/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneConfigurationName</key>
+					<string>Default Configuration</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+				</dict>
+			</array>
+			<key>CPTemplateApplicationSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneConfigurationName</key>
+					<string>CarPlay Scene</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).CarPlaySceneDelegate</string>
+				</dict>
+			</array>
+		</dict>
 	</dict>
 	<key>NSAppTransportSecurity</key>
 	<dict>

@@ -242,3 +242,41 @@ extension CarPlaySceneDelegate: CPSearchTemplateDelegate {
         // 车机键盘上的搜索按钮：结果已随输入实时刷新，这里不再重复请求
     }
 }
+
+// MARK: - 手机端 Scene
+
+// 一旦 Info.plist 声明了 UIApplicationSceneManifest（CarPlay 必需），
+// 手机端 UI 也要走场景生命周期，否则启动后是黑屏。
+final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+
+    var window: UIWindow?
+
+    func scene(_ scene: UIScene,
+               willConnectTo session: UISceneSession,
+               options connectionOptions: UIScene.ConnectionOptions) {
+        guard let windowScene = scene as? UIWindowScene else { return }
+
+        let window = UIWindow(windowScene: windowScene)
+        if let controller = UIStoryboard(name: "Main", bundle: nil).instantiateInitialViewController() {
+            window.rootViewController = controller
+        } else {
+            window.rootViewController = CAPBridgeViewController()
+        }
+        self.window = window
+        window.makeKeyAndVisible()
+    }
+
+    func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+        for context in URLContexts {
+            _ = ApplicationDelegateProxy.shared.application(UIApplication.shared,
+                                                            open: context.url,
+                                                            options: [:])
+        }
+    }
+
+    func scene(_ scene: UIScene, continue userActivity: NSUserActivity) {
+        _ = ApplicationDelegateProxy.shared.application(UIApplication.shared,
+                                                        continue: userActivity,
+                                                        restorationHandler: { _ in })
+    }
+}
