@@ -10,6 +10,7 @@
 //
 
 import CarPlay
+import Capacitor
 import UIKit
 
 final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegate {
