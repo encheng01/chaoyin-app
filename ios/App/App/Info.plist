@@ -59,6 +59,18 @@
 	<array>
 		<string>audio</string>
 	</array>
+	<key>UISceneConfigurations</key>
+	<dict>
+		<key>CPTemplateApplicationSceneSessionRoleApplication</key>
+		<array>
+			<dict>
+				<key>UISceneConfigurationName</key>
+				<string>CarPlay Scene</string>
+				<key>UISceneDelegateClassName</key>
+				<string>$(PRODUCT_MODULE_NAME).CarPlaySceneDelegate</string>
+			</dict>
+		</array>
+	</dict>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
